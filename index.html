@@ -3,80 +3,246 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的個人網站</title>
+  <title>日本出國玩推薦景點｜旅遊指南</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: #333;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), 
-                    url("bg.jpg");
-  background-size: cover;     
-  background-position: center;  
-  background-attachment: fixed; 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+      line-height: 1.7;
+      color: #222;
+      background-color: #f6f7f9;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
+                        url("bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
     header {
-      background: #24292e;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(30, 41, 59, 0.92));
       color: #fff;
-      padding: 3rem 1rem;
+      padding: 3.2rem 1.2rem;
       text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
-    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-    header p { color: #b1bac4; }
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-    }
-    section {
-      background: #fff;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    h2 { margin-bottom: 1rem; color: #0366d6; }
-    .btn {
+
+    header .badge {
       display: inline-block;
-      margin-top: 1rem;
-      padding: 0.6rem 1.2rem;
-      background: #0366d6;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: 1px;
     }
+
+    header h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 2.2rem auto;
+      padding: 0 1.2rem;
+    }
+
+    .region-section {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 2rem;
+      margin-bottom: 1.8rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .region-section h2 {
+      font-size: 1.45rem;
+      color: #b91c1c;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #fee2e2;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .spot-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 1.2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .spot-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #991b1b;
+      background: #fef2f2;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .spot-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      color: #111827;
+    }
+
+    .spot-card p {
+      font-size: 0.94rem;
+      color: #4b5563;
+    }
+
+    .tips-list {
+      padding-left: 1.3rem;
+      color: #374151;
+    }
+
+    .tips-list li {
+      margin-bottom: 0.6rem;
+    }
+
     footer {
       text-align: center;
-      padding: 1.5rem;
-      color: #666;
+      padding: 1.8rem 1rem 2.5rem;
+      color: #334155;
       font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* 跟隨滑鼠的表情符號 */
+    #emoji-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.12s ease-out;
+      transform: translate(-50%, -50%);
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>你好，歡迎來到我的網站</h1>
-    <p>這裡是我的個人空間與作品集</p>
+    <div class="badge">JAPAN TRAVEL GUIDE</div>
+    <h1>🇯🇵 日本出國玩推薦景點</h1>
+    <p>精選東京、關西與北海道人氣景點與逛街好去處，快速規劃你的下一趟日本自由行</p>
   </header>
 
   <main>
-    <section>
-      <h2>關於我</h2>
-      <p>我目前就讀南華大學 希望老師能讓我過這堂課</p>
+    <section class="region-section">
+      <h2>🗼 關東｜東京經典與潮流</h2>
+      <div class="spot-grid">
+        <div class="spot-card">
+          <span class="spot-tag">傳統文化</span>
+          <h3>淺草寺與仲見世通</h3>
+          <p>東京最具代表性的古老寺院，雷門打卡必訪，沿街還能品嚐人形燒、仙貝等傳統小吃。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">高空夜景</span>
+          <h3>SHIBUYA SKY</h3>
+          <p>俯瞰澀谷十字路口與東京市景的熱門展望台，傍晚到入夜時段光影變化特別迷人。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">藝術沉浸</span>
+          <h3>teamLab Planets / Borderless</h3>
+          <p>結合光影、鏡面與空間互動的數位藝術館，拍照與體驗感都相當豐富，建議提前預約門票。</p>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>專案與作品</h2>
-      <p>展示你做過的專題、筆記或網頁設計作品。</p>
-      <a href="https://github.com" class="btn" target="_blank">前往我的 GitHub</a>
+    <section class="region-section">
+      <h2>⛩️ 關西｜京都古都與大阪美食</h2>
+      <div class="spot-grid">
+        <div class="spot-card">
+          <span class="spot-tag">千本鳥居</span>
+          <h3>伏見稻荷大社</h3>
+          <p>綿延不絕的朱紅色鳥居步道是京都必去地標，建議早一點前往避開人潮、光線也更柔和。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">逛街美食</span>
+          <h3>大阪道頓堀與心齋橋</h3>
+          <p>章魚燒、大阪燒、拉麵與藥妝百貨高度集中，適合安排在晚上散步吃宵夜、採買伴手禮。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">歷史散策</span>
+          <h3>清水寺與二年坂・三年坂</h3>
+          <p>眺望清水舞台與京都市街，接著一路漫步石板坡道與木造町家，很有京都旅行氛圍。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="region-section">
+      <h2>❄️ 北海道｜自然景觀與浪漫街區</h2>
+      <div class="spot-grid">
+        <div class="spot-card">
+          <span class="spot-tag">運河散策</span>
+          <h3>小樽運河</h3>
+          <p>紅磚倉庫與復古煤油燈沿著運河排列，附近有玻璃工藝店與甜點名店，適合半日悠閒散步。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">城市綠洲</span>
+          <h3>札幌大通公園與狸小路</h3>
+          <p>白天可在公園散步、看電視塔，晚上轉往有遮雨棚的狸小路商店街逛街用餐，不怕天氣影響。</p>
+        </div>
+        <div class="spot-card">
+          <span class="spot-tag">四季風景</span>
+          <h3>富良野與美瑛</h3>
+          <p>丘陵起伏與田園風光開闊療癒，不同季節各有花海、綠意或雪景特色，適合安排包車或一日遊。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="region-section">
+      <h2>💡 出國玩實用小提醒</h2>
+      <ul class="tips-list">
+        <li><strong>交通與票券：</strong>市區移動善用交通 IC 卡與地鐵轉乘查詢 App，跨城市或郊區可先比價單程票與周遊券。</li>
+        <li><strong>熱門門票預約：</strong>展望台、主題樂園或特色展覽常有限量時段，建議出發前先確認是否需要預約。</li>
+        <li><strong>行程節奏：</strong>同一天盡量把順路的景點排在一起，留一點彈性時間逛街、吃飯與休息，旅程會更輕鬆。</li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 我的網站. Hosted on GitHub Pages.
+    日本出國玩推薦景點整理｜Hosted on GitHub Pages
   </footer>
+
+  <div id="emoji-follower">✈️</div>
+
+  <script>
+    const follower = document.getElementById('emoji-follower');
+    document.addEventListener('mousemove', (e) => {
+      follower.style.left = (e.clientX + 20) + 'px';
+      follower.style.top = (e.clientY + 20) + 'px';
+    });
+  </script>
 
 </body>
 </html>
