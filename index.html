@@ -83,17 +83,24 @@
       gap: 1.2rem;
     }
 
-    .spot-card {
+    a.spot-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 10px;
       padding: 1.2rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .spot-card:hover {
+    a.spot-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      border-color: #fca5a5;
+      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12);
     }
 
     .spot-tag {
@@ -118,6 +125,18 @@
       color: #4b5563;
     }
 
+    .link-hint {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #b91c1c;
+    }
+
+    a.spot-card:hover .link-hint {
+      text-decoration: underline;
+    }
+
     .tips-list {
       padding-left: 1.3rem;
       color: #374151;
@@ -135,7 +154,6 @@
       font-weight: 500;
     }
 
-    /* 跟隨滑鼠的表情符號 */
     #emoji-follower {
       position: fixed;
       top: 0;
@@ -153,70 +171,103 @@
   <header>
     <div class="badge">JAPAN TRAVEL GUIDE</div>
     <h1>🇯🇵 日本出國玩推薦景點</h1>
-    <p>精選東京、關西與北海道人氣景點與逛街好去處，快速規劃你的下一趟日本自由行</p>
+    <p>點擊任一張景點卡片，直接前往官方網站或觀光資訊頁面規劃行程</p>
   </header>
 
   <main>
     <section class="region-section">
       <h2>🗼 關東｜東京經典與潮流</h2>
       <div class="spot-grid">
-        <div class="spot-card">
-          <span class="spot-tag">傳統文化</span>
-          <h3>淺草寺與仲見世通</h3>
-          <p>東京最具代表性的古老寺院，雷門打卡必訪，沿街還能品嚐人形燒、仙貝等傳統小吃。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">高空夜景</span>
-          <h3>SHIBUYA SKY</h3>
-          <p>俯瞰澀谷十字路口與東京市景的熱門展望台，傍晚到入夜時段光影變化特別迷人。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">藝術沉浸</span>
-          <h3>teamLab Planets / Borderless</h3>
-          <p>結合光影、鏡面與空間互動的數位藝術館，拍照與體驗感都相當豐富，建議提前預約門票。</p>
-        </div>
+        <a href="https://www.senso-ji.jp/chinese/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">傳統文化</span>
+            <h3>淺草寺與仲見世通</h3>
+            <p>東京最具代表性的古老寺院，雷門打卡必訪，沿街還能品嚐人形燒、仙貝等傳統小吃。</p>
+          </div>
+          <span class="link-hint">前往官方網站 →</span>
+        </a>
+
+        <a href="https://www.shibuya-scramble-square.com/sky/ticket/zh_tw/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">高空夜景</span>
+            <h3>SHIBUYA SKY</h3>
+            <p>俯瞰澀谷十字路口與東京市景的熱門展望台，傍晚到入夜時段光影變化特別迷人。</p>
+          </div>
+          <span class="link-hint">查看展望台官網 →</span>
+        </a>
+
+        <a href="https://www.teamlab.art/zh-hant/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">藝術沉浸</span>
+            <h3>teamLab Planets / Borderless</h3>
+            <p>結合光影、鏡面與空間互動的數位藝術館，拍照與體驗感都相當豐富，建議提前預約門票。</p>
+          </div>
+          <span class="link-hint">前往 teamLab 官網 →</span>
+        </a>
       </div>
     </section>
 
     <section class="region-section">
       <h2>⛩️ 關西｜京都古都與大阪美食</h2>
       <div class="spot-grid">
-        <div class="spot-card">
-          <span class="spot-tag">千本鳥居</span>
-          <h3>伏見稻荷大社</h3>
-          <p>綿延不絕的朱紅色鳥居步道是京都必去地標，建議早一點前往避開人潮、光線也更柔和。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">逛街美食</span>
-          <h3>大阪道頓堀與心齋橋</h3>
-          <p>章魚燒、大阪燒、拉麵與藥妝百貨高度集中，適合安排在晚上散步吃宵夜、採買伴手禮。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">歷史散策</span>
-          <h3>清水寺與二年坂・三年坂</h3>
-          <p>眺望清水舞台與京都市街，接著一路漫步石板坡道與木造町家，很有京都旅行氛圍。</p>
-        </div>
+        <a href="https://inari.jp/zh-tw/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">千本鳥居</span>
+            <h3>伏見稻荷大社</h3>
+            <p>綿延不絕的朱紅色鳥居步道是京都必去地標，建議早一點前往避開人潮、光線也更柔和。</p>
+          </div>
+          <span class="link-hint">前往官方網站 →</span>
+        </a>
+
+        <a href="https://osaka-info.jp/zh-TW/spot/dotonbori/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">逛街美食</span>
+            <h3>大阪道頓堀與心齋橋</h3>
+            <p>章魚燒、大阪燒、拉麵與藥妝百貨高度集中，適合安排在晚上散步吃宵夜、採買伴手禮。</p>
+          </div>
+          <span class="link-hint">查看大阪觀光資訊 →</span>
+        </a>
+
+        <a href="https://www.kiyomizudera.or.jp/lang/zh-TW/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">歷史散策</span>
+            <h3>清水寺與二年坂・三年坂</h3>
+            <p>眺望清水舞台與京都市街，接著一路漫步石板坡道與木造町家，很有京都旅行氛圍。</p>
+          </div>
+          <span class="link-hint">前往清水寺官網 →</span>
+        </a>
       </div>
     </section>
 
     <section class="region-section">
       <h2>❄️ 北海道｜自然景觀與浪漫街區</h2>
       <div class="spot-grid">
-        <div class="spot-card">
-          <span class="spot-tag">運河散策</span>
-          <h3>小樽運河</h3>
-          <p>紅磚倉庫與復古煤油燈沿著運河排列，附近有玻璃工藝店與甜點名店，適合半日悠閒散步。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">城市綠洲</span>
-          <h3>札幌大通公園與狸小路</h3>
-          <p>白天可在公園散步、看電視塔，晚上轉往有遮雨棚的狸小路商店街逛街用餐，不怕天氣影響。</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-tag">四季風景</span>
-          <h3>富良野與美瑛</h3>
-          <p>丘陵起伏與田園風光開闊療癒，不同季節各有花海、綠意或雪景特色，適合安排包車或一日遊。</p>
-        </div>
+        <a href="https://www.visit-hokkaido.jp/tw/spot/detail_10025.html" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">運河散策</span>
+            <h3>小樽運河</h3>
+            <p>紅磚倉庫與復古煤油燈沿著運河排列，附近有玻璃工藝店與甜點名店，適合半日悠閒散步。</p>
+          </div>
+          <span class="link-hint">查看北海道觀光介紹 →</span>
+        </a>
+
+        <a href="https://sapporo-odori.jp/tw/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">城市綠洲</span>
+            <h3>札幌大通公園與狸小路</h3>
+            <p>白天可在公園散步、看電視塔，晚上轉往有遮雨棚的狸小路商店街逛街用餐，不怕天氣影響。</p>
+          </div>
+          <span class="link-hint">前往大通公園官網 →</span>
+        </a>
+
+        <a href="https://www.biei-hokkaido.jp/zh_TW/" target="_blank" rel="noopener" class="spot-card">
+          <div>
+            <span class="spot-tag">四季風景</span>
+            <h3>富良野與美瑛</h3>
+            <p>丘陵起伏與田園風光開闊療癒，不同季節各有花海、綠意或雪景特色，適合安排包車或一日遊。</p>
+          </div>
+          <span class="link-hint">查看美瑛觀光協會 →</span>
+        </a>
       </div>
     </section>
 
