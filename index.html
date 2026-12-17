@@ -14,9 +14,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
       line-height: 1.7;
-      color: #222;
-      background-color: #f6f7f9;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
+      color: #4a3b32;
+      background-color: #f6f1eb;
+      background-image: linear-gradient(rgba(250, 246, 240, 0.82), rgba(250, 246, 240, 0.82)),
                         url("bg.jpg");
       background-size: cover;
       background-position: center;
@@ -24,21 +24,21 @@
     }
 
     header {
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(30, 41, 59, 0.92));
-      color: #fff;
+      background: linear-gradient(135deg, rgba(164, 126, 95, 0.94), rgba(118, 88, 66, 0.94));
+      color: #fffdf9;
       padding: 3.2rem 1.2rem;
       text-align: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 16px rgba(92, 64, 43, 0.14);
     }
 
     header .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 0.25rem 0.8rem;
+      background: rgba(255, 253, 249, 0.2);
+      padding: 0.25rem 0.85rem;
       border-radius: 999px;
       font-size: 0.85rem;
       margin-bottom: 0.8rem;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
     header h1 {
@@ -48,7 +48,7 @@
     }
 
     header p {
-      color: #f1f5f9;
+      color: #f5ebe0;
       font-size: 1.05rem;
       max-width: 640px;
       margin: 0 auto;
@@ -61,20 +61,21 @@
     }
 
     .region-section {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 252, 247, 0.92);
       backdrop-filter: blur(6px);
       padding: 2rem;
       margin-bottom: 1.8rem;
       border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ede2d5;
+      box-shadow: 0 6px 20px rgba(120, 92, 70, 0.08);
     }
 
     .region-section h2 {
       font-size: 1.45rem;
-      color: #b91c1c;
+      color: #8c5e3c;
       margin-bottom: 1.2rem;
       padding-bottom: 0.5rem;
-      border-bottom: 2px solid #fee2e2;
+      border-bottom: 2px solid #ead8c5;
     }
 
     .spot-grid {
@@ -89,8 +90,8 @@
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: #fffdfb;
+      border: 1px solid #e7d8c7;
       border-radius: 10px;
       padding: 1.2rem;
       cursor: pointer;
@@ -99,16 +100,16 @@
 
     a.spot-card:hover {
       transform: translateY(-4px);
-      border-color: #fca5a5;
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12);
+      border-color: #c69c72;
+      box-shadow: 0 8px 18px rgba(140, 94, 60, 0.14);
     }
 
     .spot-tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #991b1b;
-      background: #fef2f2;
+      color: #7f5539;
+      background: #f5ece1;
       padding: 0.15rem 0.6rem;
       border-radius: 6px;
       margin-bottom: 0.5rem;
@@ -117,12 +118,12 @@
     .spot-card h3 {
       font-size: 1.15rem;
       margin-bottom: 0.45rem;
-      color: #111827;
+      color: #3b2d23;
     }
 
     .spot-card p {
       font-size: 0.94rem;
-      color: #4b5563;
+      color: #6b5a4e;
     }
 
     .link-hint {
@@ -130,7 +131,7 @@
       margin-top: 0.85rem;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #b91c1c;
+      color: #9c6644;
     }
 
     a.spot-card:hover .link-hint {
@@ -139,7 +140,7 @@
 
     .tips-list {
       padding-left: 1.3rem;
-      color: #374151;
+      color: #5c4b3f;
     }
 
     .tips-list li {
@@ -149,21 +150,22 @@
     footer {
       text-align: center;
       padding: 1.8rem 1rem 2.5rem;
-      color: #334155;
+      color: #6f5b4d;
       font-size: 0.9rem;
       font-weight: 500;
     }
 
-    #emoji-follower {
+    /* 滑鼠延遲拖影表情符號 */
+    .trail-emoji {
       position: fixed;
       top: 0;
       left: 0;
-      font-size: 28px;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0; /* 預設隱藏 */
-      transition: opacity 0.35s ease, transform 0.12s ease-out;
+      opacity: 0;
       transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease;
+      user-select: none;
     }
   </style>
 </head>
@@ -252,7 +254,7 @@
           <span class="link-hint">查看北海道觀光介紹 →</span>
         </a>
 
-        <a href="https://kimi77228.pixnet.net/blog/posts/10357152383" target="_blank" rel="noopener" class="spot-card">
+        <a href="https://sapporo-odori.jp/tw/" target="_blank" rel="noopener" class="spot-card">
           <div>
             <span class="spot-tag">城市綠洲</span>
             <h3>札幌大通公園與狸小路</h3>
@@ -261,7 +263,7 @@
           <span class="link-hint">前往大通公園官網 →</span>
         </a>
 
-        <a href="https://www.jrhokkaido.co.jp/global/chinese/travel/furanobiei/course/1a.html" target="_blank" rel="noopener" class="spot-card">
+        <a href="https://www.biei-hokkaido.jp/zh_TW/" target="_blank" rel="noopener" class="spot-card">
           <div>
             <span class="spot-tag">四季風景</span>
             <h3>富良野與美瑛</h3>
@@ -283,31 +285,69 @@
   </main>
 
   <footer>
-    日本出國玩推薦景點整理｜南華大學 資管系 11425045 何宜芳 製作｜2026 期末成果
+    日本出國玩推薦景點整理｜Hosted on GitHub Pages
   </footer>
 
-  <div id="emoji-follower">✈️</div>
-
   <script>
-   const follower = document.getElementById('emoji-follower');
-    let hideTimer;
+    const EMOJI = "✈️";
+    const TRAIL_COUNT = 6; // 拖影顆數，可改成 4～8
+    const trails = [];
+    let mouseX = -100;
+    let mouseY = -100;
+    let stopTimer;
 
-    document.addEventListener('mousemove', (e) => {
-      follower.style.left = (e.clientX + 22) + 'px';
-      follower.style.top = (e.clientY + 22) + 'px';
-      follower.style.opacity = '1'; // 移動時顯示
+    for (let i = 0; i < TRAIL_COUNT; i++) {
+      const el = document.createElement("div");
+      el.className = "trail-emoji";
+      el.textContent = EMOJI;
+      const scale = 1 - i * 0.12;
+      el.style.fontSize = Math.round(28 * scale) + "px";
+      document.body.appendChild(el);
+      trails.push({ el, x: -100, y: -100, baseOpacity: Math.max(0.15, 0.9 - i * 0.14) });
+    }
 
-      // 重置計時器，滑鼠停住 0.6 秒後自動消失
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => {
-        follower.style.opacity = '0';
-      }, 600);
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX + 18;
+      mouseY = e.clientY + 18;
+
+      trails.forEach((t) => {
+        t.el.style.opacity = String(t.baseOpacity);
+      });
+
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => {
+        trails.forEach((t) => {
+          t.el.style.opacity = "0";
+        });
+      }, 280);
     });
 
-    // 滑鼠離開視窗時立刻隱藏
-    document.addEventListener('mouseleave', () => {
-      follower.style.opacity = '0';
+    document.addEventListener("mouseleave", () => {
+      trails.forEach((t) => {
+        t.el.style.opacity = "0";
+      });
     });
+
+    function animateTrail() {
+      let targetX = mouseX;
+      let targetY = mouseY;
+
+      trails.forEach((t, index) => {
+        const lag = Math.max(0.1, 0.34 - index * 0.04);
+        t.x += (targetX - t.x) * lag;
+        t.y += (targetY - t.y) * lag;
+
+        t.el.style.left = t.x + "px";
+        t.el.style.top = t.y + "px";
+
+        targetX = t.x;
+        targetY = t.y;
+      });
+
+      requestAnimationFrame(animateTrail);
+    }
+
+    animateTrail();
   </script>
 
 </body>
